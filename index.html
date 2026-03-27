@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ScreenBreak: A productivity assistant for reducing screen time with tracked goals, mindful challenges, and daily rewards." />
+  <title>ScreenBreak</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>ScreenBreak</h1>
+      <p>Build sustainable screen habits with data, rewards and micro-breaks.</p>
+      <nav aria-label="Main navigation">
+        <button data-page="intro" class="tab active">Intro</button>
+        <button data-page="login" class="tab">Login</button>
+        <button data-page="tracker" class="tab">Tracker</button>
+        <button data-page="activity" class="tab">Challenges</button>
+        <button data-page="history" class="tab">History</button>
+      </nav>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <section id="intro" class="page active" aria-live="polite" tabindex="-1">
+        <h2>Get Started</h2>
+        <p>ScreenBreak helps you re-balance screen time with science-backed micro-rituals, progress tracking, and reward loops.</p>
+        <ul>
+          <li>Track daily exposure with live session timers.</li>
+          <li>Practice stand breaks, grounding breathing, and journal prompts.</li>
+          <li>Earn points for progress and unlock rewards.</li>
+          <li>Review history to make measurable improvements.</li>
+        </ul>
+      </section>
+
+      <section id="login" class="page hidden" aria-live="polite" tabindex="-1">
+        <h2>Login</h2>
+        <form id="login-form" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required autocomplete="username" aria-required="true" />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" aria-required="true" />
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Sign In</button>
+            <button type="button" id="guest-signin" class="btn secondary">Continue as Guest</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="tracker" class="page hidden" aria-live="polite" tabindex="-1">
+        <h2>Session Tracker</h2>
+        <p class="info">Focus sessions update your daily total. Pause and restart as needed.</p>
+        <div class="session-box">
+          <span class="timer" id="session-timer">00:00:00</span>
+          <div class="timer-controls">
+            <button id="btn-start" class="btn primary">Start</button>
+            <button id="btn-pause" class="btn" disabled>Pause</button>
+            <button id="btn-stop" class="btn danger" disabled>Stop</button>
+          </div>
+          <p>Today: <strong id="total-today">00:00:00</strong></p>
+          <p>Streak: <strong id="streak">0</strong> days</p>
+        </div>
+      </section>
+
+      <section id="activity" class="page hidden" aria-live="polite" tabindex="-1">
+        <h2>Micro-Challenges</h2>
+        <p class="info">Choose one and earn points instantly.</p>
+        <div class="challenge-list" id="challenge-list"></div>
+        <button id="random-challenge" class="btn primary">New Challenge</button>
+
+        <div class="workshop">
+          <h3>Mini-Game</h3>
+          <div class="mini-buttons">
+            <button class="btn" data-game="breathing">Breathing</button>
+            <button class="btn" data-game="stretch">Stretch</button>
+            <button class="btn" data-game="journaling">Journaling</button>
+          </div>
+          <p id="mini-result">Choose a mini-game to see instructions.</p>
+        </div>
+
+        <div class="stand-card">
+          <h3>Stand Challenge</h3>
+          <p>Start a live standing timer to increase movement points where each minute adds bonus.</p>
+          <button id="stand-action" class="btn secondary">Start Stand</button>
+          <span id="stand-timer">00:00:00</span>
+          <label for="stand-upload">Upload proof video (optional):</label>
+          <input id="stand-upload" type="file" accept="video/*" aria-label="Stand proof upload" />
+        </div>
+      </section>
+
+      <section id="history" class="page hidden" aria-live="polite" tabindex="-1">
+        <h2>Progress History</h2>
+        <pre id="history-log" class="history-log">No history yet.</pre>
+      </section>
+    </main>
+
+    <aside class="status-panel">
+      <h3>Live Status</h3>
+      <p>Total points: <strong id="points">0</strong></p>
+      <p>Reward: <strong id="reward">Keep going!</strong></p>
+      <p id="status-message">Not signed in.</p>
+      <button id="logout-btn" class="btn danger hidden">Log out</button>
+    </aside>
+
+    <footer class="app-footer">
+      <span>ScreenBreak • Copyright 2026</span>
+      <span><a href="#intro">Accessibility and offline-ready</a></span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

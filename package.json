@@ -1,0 +1,13 @@
+{
+  "name": "screenbreak-app",
+  "version": "1.0.0",
+  "description": "Production-ready screen time reduction app",
+  "private": true,
+  "scripts": {
+    "start": "http-server -c-1 -p 8080",
+    "build": "echo \"No build step required for static site.\""
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
